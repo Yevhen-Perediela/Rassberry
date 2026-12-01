@@ -1,0 +1,16 @@
+[Unit]
+Description=Autko - panel sterowania i kamera
+After=network.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=@USER@
+WorkingDirectory=/opt/rassberry/api
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 /opt/rassberry/api/api.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,17 @@
+[Unit]
+Description=Autko - uruchom hotspot przy starcie
+Wants=NetworkManager.service
+After=NetworkManager.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/nmcli radio wifi on
+ExecStart=/usr/bin/nmcli --wait 60 connection up id autko-hotspot
+RemainAfterExit=yes
+Restart=on-failure
+RestartSec=5
+TimeoutStartSec=90
+
+[Install]
+WantedBy=multi-user.target
